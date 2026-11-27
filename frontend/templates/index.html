@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Car Spotter Log</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <p class="eyebrow">YOUR PERSONAL CAR JOURNAL</p>
+        <h1>Car Spotter Log</h1>
+      </div>
+      <a class="button" href="{{ url_for('create_sighting') }}">Add a sighting</a>
+    </header>
+
+    <section aria-labelledby="sightings-heading">
+      <div class="section-heading">
+        <h2 id="sightings-heading">Your sightings</h2>
+        <span class="count">{{ sightings|length }} logged</span>
+      </div>
+      {% if sightings %}
+        <div class="sighting-list">
+          {% for sighting in sightings %}
+            <a class="sighting-card" href="{{ url_for('record_details', sighting_id=sighting.id) }}">
+              <span class="car-year">{{ sighting.year }}</span>
+              <span class="car-info">
+                <strong>{{ sighting.make }} {{ sighting.model }}</strong>
+                <span>{{ sighting.color }} · {{ sighting.location }}</span>
+              </span>
+              <span class="sighting-date">{{ sighting.date_spotted }}</span>
+            </a>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="empty-state">
+          <h3>No sightings yet</h3>
+          <p>Log the first interesting car you spot.</p>
+          <a href="{{ url_for('create_sighting') }}">Add your first sighting</a>
+        </div>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>

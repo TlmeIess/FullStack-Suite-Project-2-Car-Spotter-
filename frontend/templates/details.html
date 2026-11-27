@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ sighting.make }} {{ sighting.model }} · Car Spotter Log</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main>
+    <a class="back-link" href="{{ url_for('index') }}">← All sightings</a>
+    <article class="detail-card">
+      <p class="eyebrow">SIGHTING #{{ sighting.id }}</p>
+      <h1>{{ sighting.year }} {{ sighting.make }} {{ sighting.model }}</h1>
+      <dl class="detail-list">
+        <div><dt>Color</dt><dd>{{ sighting.color }}</dd></div>
+        <div><dt>Location</dt><dd>{{ sighting.location }}</dd></div>
+        <div><dt>Date spotted</dt><dd>{{ sighting.date_spotted }}</dd></div>
+        {% if sighting.notes %}
+          <div><dt>Notes</dt><dd>{{ sighting.notes }}</dd></div>
+        {% endif %}
+      </dl>
+      <div class="actions">
+        <a class="button" href="{{ url_for('edit_sighting', sighting_id=sighting.id) }}">Edit sighting</a>
+        <form method="post" action="{{ url_for('delete_sighting', sighting_id=sighting.id) }}"
+              onsubmit="return confirm('Delete this sighting?');">
+          <button class="button button-danger" type="submit">Delete</button>
+        </form>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
